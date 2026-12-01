@@ -88,7 +88,6 @@
             font-family: 'Fredoka', sans-serif;
         }
 
-        /* Arka Plan Yüzen Baloncuklar */
         .bg-blobs {
             position: fixed;
             top: 0;
@@ -117,7 +116,6 @@
             100% { transform: translate(35px, 45px) scale(1.12); }
         }
 
-        /* Sarkan Lamba İpi */
         .lamp-container {
             position: fixed;
             top: 0;
@@ -136,7 +134,6 @@
             background: var(--text-main);
             border-radius: 2px;
             transform-origin: top center;
-            transition: height 0.2s ease;
         }
 
         .lamp-container:active .lamp-cord {
@@ -179,7 +176,6 @@
             50% { transform: rotate(4deg); }
         }
 
-        /* Üst Navigasyon */
         header {
             position: sticky;
             top: 16px;
@@ -259,7 +255,6 @@
             transform: scale(1.05) translateY(-2px);
         }
 
-        /* Ana Konteyner */
         main {
             max-width: 1060px;
             margin: 0 auto;
@@ -294,7 +289,6 @@
             color: var(--text-main);
         }
 
-        /* Hero Bölümü */
         .hero-card {
             background: var(--bg-card);
             border: 2px solid var(--border-color);
@@ -375,7 +369,6 @@
             transform: translateY(-3px);
         }
 
-        /* Etkileşimli Kimlik Kartı */
         .profile-fun-card {
             background: linear-gradient(145deg, #FFE5EC, #E2ECE9);
             border-radius: 28px;
@@ -431,17 +424,10 @@
             background: #D90429;
         }
 
-        /* Kart Gridleri */
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 24px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
         }
 
         .card {
@@ -458,7 +444,6 @@
             border-color: var(--accent-lavender);
         }
 
-        /* Eğitim & Yetkinlikler */
         .timeline-item {
             position: relative;
             padding-left: 24px;
@@ -502,7 +487,6 @@
         .tag-yellow { background: rgba(255, 217, 61, 0.25); color: #B58900; }
         body.dark-mode .tag-yellow { color: #FFD93D; }
 
-        /* İlerleme Çubukları */
         .skill-bar-wrap {
             margin-bottom: 16px;
         }
@@ -530,7 +514,6 @@
             background: linear-gradient(90deg, var(--accent-coral), var(--accent-lavender));
         }
 
-        /* Rus Klasikleri Kitaplığı */
         .book-card {
             cursor: pointer;
             position: relative;
@@ -568,7 +551,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* İnteraktif Mini Oyun / Quiz Bölümü */
         .quiz-box {
             background: linear-gradient(135deg, rgba(157, 141, 241, 0.14), rgba(255, 176, 133, 0.16));
             border: 2px dashed var(--accent-lavender);
@@ -611,7 +593,6 @@
             border-color: #FF7B7B;
         }
 
-        /* İşaret Dili Parmak Alfabesi İnteraktif Alanı */
         .sign-demo-box {
             display: flex;
             align-items: center;
@@ -640,7 +621,6 @@
             transform: scale(1.15) rotate(-8deg);
         }
 
-        /* İletişim Bölümü */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
@@ -685,7 +665,6 @@
             border-color: var(--accent-lavender);
         }
 
-        /* Yüzen Konfeti / Kartal Parçacıkları */
         .particle {
             position: fixed;
             pointer-events: none;
@@ -707,7 +686,6 @@
             border-top: 2px dashed var(--border-color);
         }
 
-        /* Responsive */
         @media (max-width: 780px) {
             .hero-card, .contact-grid {
                 grid-template-columns: 1fr;
@@ -720,7 +698,6 @@
             }
         }
 
-        /* PDF YAZDIRMA (PRINT) STİLLERİ - HOCALAR İÇİN KUSURSUZ A4 ÇIKTI */
         @media print {
             body {
                 background: #FFFFFF !important;
@@ -762,21 +739,18 @@
 </head>
 <body>
 
-    <!-- Yüzen Pastel Arka Plan -->
     <div class="bg-blobs">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
 
-    <!-- İnteraktif Okuma Lambası (Işık Aç/Kapat) -->
     <div class="lamp-container" id="lampSwitch" title="Işığı kapatmak veya açmak için ipi çek!">
         <div class="lamp-cord"></div>
         <div class="lamp-bulb" id="lampIcon">💡</div>
         <div class="lamp-tooltip" id="lampLabel">Işığı Kapat</div>
     </div>
 
-    <!-- Navigasyon -->
     <header>
         <nav>
             <a href="#hakkimda" class="logo">✨ Gülşah Sevil</a>
@@ -792,7 +766,6 @@
     </header>
 
     <main>
-        <!-- HAKKIMDA / HERO BÖLÜMÜ -->
         <section id="hakkimda">
             <div class="hero-card">
                 <div>
@@ -821,14 +794,13 @@
                         <span class="tag tag-mint">🤟 İşaret Dili</span>
                         <span class="tag tag-lavender">🇬🇧 İngilizce</span>
                     </div>
-                    <button class="bjk-badge-btn" id="bjkToggleBtn" onclick="toggleBeşiktaşMode(event)">
+                    <button class="bjk-badge-btn" id="bjkToggleBtn" onclick="toggleBesiktasMode(event)">
                         🦅 Karakartal Modunu Aç
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- EĞİTİM VE YETKİNLİKLER BÖLÜMÜ -->
         <section id="egitim">
             <div class="section-header">
                 <div class="section-badge">🎓</div>
@@ -836,7 +808,6 @@
             </div>
 
             <div class="grid-2">
-                <!-- Eğitim Zaman Çizelgesi -->
                 <div class="card">
                     <h3 style="margin-bottom: 18px; color: var(--accent-coral);">Akademik & Sertifika Yolculuğum</h3>
                     
@@ -862,7 +833,6 @@
                     </div>
                 </div>
 
-                <!-- Yetkinlikler ve İnteraktif İşaret Dili Köşesi -->
                 <div class="card">
                     <h3 style="margin-bottom: 18px; color: var(--accent-lavender);">Yetkinlik & İletişim Becerileri</h3>
                     
@@ -896,7 +866,6 @@
                         </div>
                     </div>
 
-                    <!-- Mini İşaret Dili Etkileşimi -->
                     <div class="sign-demo-box">
                         <div class="sign-hand" onclick="showSignMessage('Merhaba! Ben Gülşah 👋')">👋</div>
                         <div class="sign-hand" onclick="showSignMessage('Seni Seviyorum / Destekliyorum 🤟')">🤟</div>
@@ -910,7 +879,6 @@
             </div>
         </section>
 
-        <!-- RUS KLASİKLERİ KİTAPLIĞI BÖLÜMÜ -->
         <section id="kitaplik">
             <div class="section-header">
                 <div class="section-badge">📚</div>
@@ -971,7 +939,6 @@
             </div>
         </section>
 
-        <!-- ZİYARETÇİ ETKİNLİK ALANI: GÜLŞAH'I NE KADAR TANIDIN? -->
         <section id="etkinlik">
             <div class="section-header">
                 <div class="section-badge">🎯</div>
@@ -990,7 +957,6 @@
             </div>
         </section>
 
-        <!-- İLETİŞİM BÖLÜMÜ -->
         <section id="iletisim">
             <div class="section-header">
                 <div class="section-badge">💌</div>
@@ -1054,11 +1020,10 @@
     </main>
 
     <footer>
-        <p>✨ Gülşah Sevil tarafından sevgi, empati ve bolca Rus klasiği eşliğinde tasarlandı • 2026</p>
+        <p>✨ Gülşah Sevil tarafından sevgi, empati ve bolca Rus klasiği eşliğinde tasarlandı</p>
     </footer>
 
     <script>
-        // 1. Daktilo Efekti (Hero Alt Başlığı)
         const phrases = [
             "Sosyal Hizmet 2. Sınıf Öğrencisi 🎓",
             "Rus Klasikleri Tutkunu 📚",
@@ -1094,7 +1059,6 @@
         }
         typeLoop();
 
-        // 2. Sarkan Lamba İpi ile Işık Açma / Kapatma
         const lampSwitch = document.getElementById("lampSwitch");
         const lampIcon = document.getElementById("lampIcon");
         const lampLabel = document.getElementById("lampLabel");
@@ -1106,8 +1070,7 @@
             lampLabel.textContent = isDark ? "Işığı Aç" : "Işığı Kapat";
         });
 
-        // 3. Beşiktaş Modu ve Kartal Konfetisi
-        function toggleBeşiktaşMode(e) {
+        function toggleBesiktasMode(e) {
             document.body.classList.toggle("bjk-theme");
             const btn = document.getElementById("bjkToggleBtn");
             const isBjk = document.body.classList.contains("bjk-theme");
@@ -1129,24 +1092,19 @@
             }
         }
 
-        // 4. Kitap Kartı Alıntı Aç/Kapat
         function toggleBook(card) {
             card.classList.toggle("open");
         }
 
-        // 5. İşaret Dili Etkileşimi
         function showSignMessage(msg) {
             document.getElementById("signResultText").textContent = msg;
         }
 
-        // 6. PDF Olarak İndirme / Yazdırma
         function downloadPDF() {
-            // Yazdırmadan önce tüm kitap alıntılarını görünür yapalım
             document.querySelectorAll(".book-card").forEach(c => c.classList.add("open"));
             window.print();
         }
 
-        // 7. İnteraktif Mini Quiz (Gülşah'ı Tanı)
         const quizData = [
             {
                 q: "Soru 1/3: Gülşah'ın tuttuğu ve rengiyle gurur duyduğu futbol takımı hangisidir?",
@@ -1223,7 +1181,6 @@
         }
         renderQuiz();
 
-        // 8. İletişim Formu Gönderimi
         function handleContactSubmit(e) {
             e.preventDefault();
             document.getElementById("formSuccessMsg").style.display = "block";
