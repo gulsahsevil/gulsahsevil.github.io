@@ -1,0 +1,10 @@
+/* Yazdırma: yalnızca özgeçmiş kâğıdı basılır */
+@page{margin:14mm}
+body{background:#fff!important;color:#000!important;font-size:12pt}
+body > *:not(main),
+main > section:not(#cv),
+.topbar,.drawer,.scrim,.progress,.totop,#confetti,.cv-actions,.cv-frame,.sec-head,.footer,.dlg,.lb,.intro,.wipe,.skip{display:none!important}
+#cv{padding:0!important}
+#cv::before{display:none}
+.cv-paper{box-shadow:none!important;max-width:none!important;padding:0!important;border-top:0!important}
+.cv-paper h3{color:#0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -1,321 +1,199 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gülşah Sevil | Sosyal Hizmet Öğrencisi</title>
-<meta name="description" content="Gülşah Sevil – Sosyal Hizmet öğrencisi. Kitaplar, işaret dili, gitar ve daha fazlası.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --turq:#14b8a6;
-    --turq-dark:#0d7f75;
-    --turq-soft:#d5f5f0;
-    --lilac:#a78bfa;
-    --lilac-dark:#6d4fd6;
-    --lilac-soft:#ece6ff;
-    --ink:#2b2745;
-    --bg:#f7f4ff;
-    --card:#ffffff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Fredoka',system-ui,sans-serif;
-    color:var(--ink);
-    background:var(--bg);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  /* yüzen renkli bloblar */
-  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1;animation:float 14s ease-in-out infinite}
-  .b1{width:360px;height:360px;background:var(--turq);top:-80px;left:-80px}
-  .b2{width:420px;height:420px;background:var(--lilac);bottom:-120px;right:-100px;animation-delay:-5s}
-  .b3{width:240px;height:240px;background:#7ee8dc;top:45%;left:60%;animation-delay:-9s}
-  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
-
-  /* menü */
-  nav{
-    position:sticky;top:0;z-index:20;
-    display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;
-    padding:.8rem 1rem;
-    background:rgba(255,255,255,.75);backdrop-filter:blur(12px);
-    border-bottom:2px solid var(--lilac-soft);
-  }
-  nav a{
-    text-decoration:none;color:var(--ink);font-weight:500;
-    padding:.35rem .9rem;border-radius:999px;transition:.25s;
-  }
-  nav a:hover{background:linear-gradient(90deg,var(--turq),var(--lilac));color:#fff;transform:translateY(-2px) rotate(-2deg)}
-
-  section{max-width:1000px;margin:0 auto;padding:4.5rem 1.2rem 1rem}
-  h2{
-    font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:.4rem;
-    display:inline-block;
-    background:linear-gradient(90deg,var(--turq-dark),var(--lilac-dark));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .sub{color:#6b6790;margin-bottom:1.6rem}
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
-  .reveal.show{opacity:1;transform:none}
-
-  /* hero */
-  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:3rem}
-  .avatar{
-    width:150px;height:150px;border-radius:50% 45% 55% 50%;
-    background:linear-gradient(135deg,var(--turq),var(--lilac));
-    display:grid;place-items:center;font-size:4rem;color:#fff;
-    box-shadow:0 12px 40px rgba(109,79,214,.35);
-    animation:morph 8s ease-in-out infinite;
-    font-family:'Playfair Display',serif;
-  }
-  @keyframes morph{
-    0%,100%{border-radius:50% 45% 55% 50%}
-    33%{border-radius:40% 60% 45% 55%}
-    66%{border-radius:55% 45% 60% 40%}
-  }
-  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-top:1.2rem;line-height:1.15}
-  .hero h1 span{background:linear-gradient(90deg,var(--turq),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .role{font-size:1.2rem;margin-top:.6rem;color:#554f7c}
-  .hello{
-    margin-top:1.2rem;display:inline-block;padding:.5rem 1.2rem;border-radius:999px;
-    background:#fff;border:2px dashed var(--lilac);font-size:1.15rem;min-width:200px;
-  }
-  .hello b{color:var(--turq-dark)}
-  .btns{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
-  .btn{
-    text-decoration:none;font-weight:600;padding:.75rem 1.6rem;border-radius:999px;
-    transition:.25s;display:inline-block;
-  }
-  .btn.main{background:linear-gradient(90deg,var(--turq),var(--lilac));color:#fff;box-shadow:0 8px 20px rgba(20,184,166,.3)}
-  .btn.alt{background:#fff;color:var(--lilac-dark);border:2px solid var(--lilac)}
-  .btn:hover{transform:translateY(-4px) scale(1.04) rotate(-1deg)}
-  .wave{display:inline-block;animation:wave 2.2s infinite;transform-origin:70% 70%}
-  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
-
-  /* kartlar */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
-  .card{
-    background:var(--card);border-radius:24px;padding:1.4rem;
-    border:2px solid transparent;
-    box-shadow:0 6px 24px rgba(109,79,214,.1);
-    transition:.3s;
-  }
-  .card:hover{transform:translateY(-8px) rotate(-1.2deg);border-color:var(--turq);box-shadow:0 14px 34px rgba(20,184,166,.25)}
-  .card:nth-child(even):hover{transform:translateY(-8px) rotate(1.2deg);border-color:var(--lilac)}
-  .card .ico{font-size:2.2rem}
-  .card h3{margin:.4rem 0 .2rem}
-  .tag{display:inline-block;margin:.25rem .25rem 0 0;padding:.15rem .7rem;border-radius:999px;font-size:.85rem;background:var(--turq-soft);color:var(--turq-dark)}
-  .tag.l{background:var(--lilac-soft);color:var(--lilac-dark)}
-
-  /* Rus klasikleri rafı */
-  .shelf{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1rem}
-  .book{
-    width:150px;min-height:210px;border-radius:6px 16px 16px 6px;padding:1rem .9rem;
-    color:#fff;display:flex;flex-direction:column;justify-content:space-between;
-    box-shadow:6px 8px 0 rgba(43,39,69,.12);
-    cursor:pointer;transition:.35s;position:relative;
-    border-left:10px solid rgba(0,0,0,.18);
-  }
-  .book:hover{transform:translateY(-10px) rotate(-3deg)}
-  .book .cyr{font-family:'Playfair Display',serif;font-size:1.5rem;opacity:.9}
-  .book h4{font-size:1.05rem;line-height:1.25}
-  .book small{opacity:.9}
-  .bk1{background:linear-gradient(160deg,#14b8a6,#0d7f75)}
-  .bk2{background:linear-gradient(160deg,#a78bfa,#6d4fd6)}
-  .bk3{background:linear-gradient(160deg,#5eead4,#14b8a6)}
-  .bk4{background:linear-gradient(160deg,#c4b5fd,#8b5cf6)}
-  .bk5{background:linear-gradient(160deg,#2dd4bf,#7c6bea)}
-  .bk6{background:linear-gradient(160deg,#8b5cf6,#14b8a6)}
-  .note{
-    margin-top:1.2rem;padding:1rem 1.2rem;border-radius:18px;background:#fff;
-    border-left:6px solid var(--lilac);min-height:3.6rem;
-  }
-
-  /* işaret dili */
-  .sign{
-    background:linear-gradient(135deg,var(--turq-soft),var(--lilac-soft));
-    border-radius:32px;padding:2rem;display:flex;gap:2rem;flex-wrap:wrap;align-items:center;justify-content:center;
-  }
-  .handbtn{
-    font-size:5rem;background:#fff;border:none;border-radius:50%;width:150px;height:150px;
-    cursor:pointer;box-shadow:0 10px 30px rgba(109,79,214,.25);transition:.25s;
-  }
-  .handbtn:hover{transform:scale(1.08) rotate(-6deg)}
-  .handbtn:active{transform:scale(.92)}
-  .signtext{flex:1;min-width:220px}
-  .signtext h3{font-size:1.5rem}
-  .letters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
-  .letters button{
-    font-family:inherit;font-size:1.1rem;border:none;cursor:pointer;
-    width:46px;height:46px;border-radius:14px;background:#fff;color:var(--lilac-dark);font-weight:600;
-    transition:.2s;
-  }
-  .letters button:hover{background:var(--turq);color:#fff;transform:translateY(-4px) rotate(-5deg)}
-
-  /* zaman çizgisi */
-  .timeline{border-left:4px dotted var(--lilac);margin-left:.8rem;padding-left:1.6rem}
-  .t-item{position:relative;margin-bottom:1.4rem;background:#fff;padding:1rem 1.2rem;border-radius:18px;box-shadow:0 4px 16px rgba(109,79,214,.08)}
-  .t-item::before{
-    content:"";position:absolute;left:-2.2rem;top:1.2rem;width:18px;height:18px;border-radius:50%;
-    background:var(--turq);border:4px solid #fff;box-shadow:0 0 0 3px var(--lilac);
-  }
-  .t-item span{font-size:.85rem;color:var(--lilac-dark);font-weight:600}
-
-  /* iletişim */
-  .contact{text-align:center;padding-bottom:5rem}
-  footer{text-align:center;padding:2rem 1rem;color:#7a76a0;font-size:.9rem}
-
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-  }
-</style>
+<title>Gülşah Sevil · Kişisel Dijital Portfolyo</title>
+<meta name="description" content="Gülşah Sevil'in kişisel sitesi: sosyal hizmet öğrencisi; edebiyat, şiir, müzik, tiyatro, fotoğraf ve kültür rotalarıyla dolu renkli bir dijital portfolyo.">
+<meta name="author" content="Gülşah Sevil">
+<meta name="theme-color" content="#14b8a6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gülşah Sevil · Kişisel Dijital Portfolyo">
+<meta property="og:description" content="Öğrenmeye, keşfetmeye, okumaya ve insanı anlamaya meraklı bir sosyal hizmet öğrencisi.">
+<meta property="og:image" content="assets/img/og/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gülşah Sevil","description":"Sosyal hizmet öğrencisi","alumniOf":{"@type":"CollegeOrUniversity","name":"İstanbul Sabahattin Zaim Üniversitesi"}}</script>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
 
-<nav>
-  <a href="#ana">Ana Sayfa</a>
-  <a href="#hakkimda">Hakkımda</a>
-  <a href="#egitim">Eğitim</a>
-  <a href="#kitaplar">Rus Klasikleri</a>
-  <a href="#isaret">İşaret Dili</a>
-  <a href="#hobiler">Hobiler</a>
-  <a href="#iletisim">İletişim</a>
-</nav>
-
-<section id="ana" class="hero">
-  <div class="avatar">Г</div>
-  <h1>Merhaba, ben <span>Gülşah Sevil</span> <span class="wave">👋</span></h1>
-  <p class="role">İstanbul Sabahattin Zaim Üniversitesi<br>Sosyal Hizmet · 2. sınıf öğrencisi</p>
-  <p class="role" style="font-size:1rem">📚 Kitap kurdu · 🤟 İşaret dili öğrenicisi · 🎸 Amatör gitarist</p>
-  <div class="hello" id="hello" aria-live="polite"><b>Merhaba!</b></div>
-  <div class="btns">
-    <a class="btn main" href="#hakkimda">Beni tanı ✨</a>
-    <a class="btn alt" href="#iletisim">İletişime geç</a>
+<!-- Açılış animasyonu -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-emoji">🌿📚🎭🎸📷</div>
+    <div class="intro-name" id="introName"></div>
+    <div class="intro-bar"><span></span></div>
   </div>
-</section>
+</div>
+<div id="wipe" class="wipe" aria-hidden="true"></div>
+<div id="progress" class="progress" aria-hidden="true"><span></span></div>
 
-<section id="hakkimda" class="reveal">
-  <h2>Hakkımda</h2>
-  <p class="sub">İnsanlara dokunan bir meslek, kitaplarla dolu bir hayat.</p>
-  <div class="grid">
-    <div class="card"><div class="ico">🎓</div><h3>Sosyal Hizmet</h3><p>İstanbul Sabahattin Zaim Üniversitesi'nde 2. sınıf öğrencisiyim. İnsanlara destek olmayı ve toplumsal sorunlara çözüm üretmeyi önemsiyorum.</p></div>
-    <div class="card"><div class="ico">📚</div><h3>Okumayı severim</h3><p>Özellikle Rus klasikleri ilgimi çekiyor. Karakterlerin iç dünyası bana insanı anlamayı öğretiyor.</p></div>
-    <div class="card"><div class="ico">🤟</div><h3>Herkesle iletişim</h3><p>İşaret dili eğitimi alıyorum. Amacım iletişimin önündeki engelleri küçültmek.</p></div>
-  </div>
-</section>
+<header class="topbar" id="top">
+  <a class="brand" href="#hero" aria-label="Gülşah Sevil – ana sayfa"><span class="brand-dot">G</span><span class="brand-text">Gülşah Sevil</span></a>
+  <nav class="tools" aria-label="Araçlar">
+    <button class="tbtn" id="btnSearch" aria-haspopup="dialog" title="Ara ( / )"><span aria-hidden="true">🔎</span><span class="lbl" data-i18n="search">Ara</span></button>
+    <button class="tbtn" id="btnLang" aria-label="Dil / Language" title="TR / EN"><span aria-hidden="true">🌍</span><span id="langLbl">EN</span></button>
+    <button class="tbtn" id="btnTheme" aria-label="Tema" title="Aydınlık / karanlık"><span id="themeIco" aria-hidden="true">🌙</span></button>
+    <button class="tbtn tbtn-menu" id="btnMenu" aria-expanded="false" aria-controls="drawer"><span aria-hidden="true">☰</span><span class="lbl" data-i18n="menu">Menü</span></button>
+  </nav>
+</header>
 
-<section id="egitim" class="reveal">
-  <h2>Eğitim & Kurslar</h2>
-  <p class="sub">Öğrenmeye devam ediyorum 🌱</p>
-  <div class="timeline">
-    <div class="t-item"><span>2025 – devam ediyor</span><h3>Sosyal Hizmet Lisans</h3><p>İstanbul Sabahattin Zaim Üniversitesi</p></div>
-    <div class="t-item"><span>Devam ediyor</span><h3>İşaret Dili Kursu 🤟</h3><p>Yaklaşık 2 ay sonra sertifika alacağım.</p></div>
-    <div class="t-item"><span>Devam ediyor</span><h3>İngilizce Kursu 🌍</h3><p>Dil becerilerimi geliştiriyorum.</p></div>
-  </div>
-</section>
+<aside id="drawer" class="drawer" aria-label="Bölümler" hidden>
+  <div class="drawer-head"><strong data-i18n="menu_title">Tüm bölümler</strong><button class="tbtn" id="drawerClose" data-i18n-aria="close" aria-label="Kapat">✕</button></div>
+  <ul id="drawerList"></ul>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
 
-<section id="kitaplar" class="reveal">
-  <h2>Rus Klasikleri Rafım</h2>
-  <p class="sub">Bir kitaba tıkla, not düş! (Raftakileri kendi okuduklarınla değiştirebilirsin.)</p>
-  <div class="shelf">
-    <div class="book bk1" data-note="Dostoyevski: suç, vicdan ve insan ruhunun karanlık köşeleri."><div class="cyr">Ф.Д.</div><div><h4>Suç ve Ceza</h4><small>Dostoyevski</small></div></div>
-    <div class="book bk2" data-note="Tolstoy: aşk, toplum ve seçimlerin bedeli."><div class="cyr">Л.Т.</div><div><h4>Anna Karenina</h4><small>Tolstoy</small></div></div>
-    <div class="book bk3" data-note="Dostoyevski: aile, inanç ve ahlak üzerine büyük bir yolculuk."><div class="cyr">Ф.Д.</div><div><h4>Karamazov Kardeşler</h4><small>Dostoyevski</small></div></div>
-    <div class="book bk4" data-note="Tolstoy: savaş ve barış arasında yüzlerce hayat."><div class="cyr">Л.Т.</div><div><h4>Savaş ve Barış</h4><small>Tolstoy</small></div></div>
-    <div class="book bk5" data-note="Çehov: kısa hikâyelerde sıradan insanların büyük duyguları."><div class="cyr">А.Ч.</div><div><h4>Çehov Hikâyeleri</h4><small>Çehov</small></div></div>
-    <div class="book bk6" data-note="Gogol: gülümseten ama düşündüren bir hiciv ustası."><div class="cyr">Н.Г.</div><div><h4>Palto</h4><small>Gogol</small></div></div>
-  </div>
-  <div class="note" id="booknote">📖 Bir kitaba tıkla...</div>
-</section>
+<main id="main" tabindex="-1">
 
-<section id="isaret" class="reveal">
-  <h2>İşaret Dili Köşesi</h2>
-  <p class="sub">Elleriyle konuşan bir dil. Ben de öğreniyorum!</p>
-  <div class="sign">
-    <button class="handbtn" id="hand" aria-label="El işaretini değiştir">🤟</button>
-    <div class="signtext">
-      <h3 id="signTitle">Tıkla, el değişsin!</h3>
-      <p id="signDesc">Eller iletişimin en güzel araçlarından biri. 💜</p>
-      <div class="letters" id="letters"></div>
+<!-- HERO -->
+<section id="hero" class="hero" aria-labelledby="heroName">
+  <div class="deco" aria-hidden="true" id="heroDeco"></div>
+  <div class="hero-in">
+    <p class="hello">👋 <span data-i18n="hero_hello">Merhaba, ben</span></p>
+    <h1 id="heroName" class="hero-name" aria-label="Gülşah Sevil"></h1>
+    <p class="hero-tag" data-i18n="hero_tag">Öğrenmeye, keşfetmeye, okumaya ve insanı anlamaya meraklı bir sosyal hizmet öğrencisi.</p>
+    <p class="hero-words" aria-live="off"><span id="heroWord"></span></p>
+    <div class="hero-cta">
+      <a class="btn btn-main" href="#menu" data-go="menu"><span data-i18n="hero_cta1">Keşfe başla</span> ✨</a>
+      <a class="btn btn-ghost" href="#cv" data-go="cv"><span data-i18n="hero_cta2">Özgeçmişim</span> 📄</a>
+      <button class="btn btn-fun" id="btnSurprise" type="button"><span data-i18n="hero_surprise">Sürpriz!</span> 🎁</button>
     </div>
+    <figure class="hero-quote" id="heroQuote" aria-live="polite">
+      <blockquote id="hqText"></blockquote>
+      <figcaption id="hqWho"></figcaption>
+      <div class="hq-ctl">
+        <button class="dotbtn" id="hqPrev" aria-label="Önceki söz">‹</button>
+        <span id="hqDots" class="dots"></span>
+        <button class="dotbtn" id="hqNext" aria-label="Sonraki söz">›</button>
+      </div>
+    </figure>
+    <ul class="stats" id="heroStats"></ul>
+  </div>
+  <a class="scroll-hint" href="#menu" data-go="menu"><span data-i18n="hero_scroll">Aşağı kaydır</span> ↓</a>
+</section>
+
+<!-- MENÜ KAPILARI -->
+<section id="menu" class="sec sec-menu" aria-labelledby="h-menu">
+  <div class="wrap">
+    <header class="sec-head"><h2 id="h-menu"><span class="ico">🚪</span> <span data-i18n="menu_title">Tüm bölümler</span></h2><p data-i18n="menu_sub">Bir kapı seç, içeri gir.</p></header>
+    <div class="doors" id="doors"></div>
   </div>
 </section>
 
-<section id="hobiler" class="reveal">
-  <h2>Hobilerim</h2>
-  <p class="sub">Hayatımı renklendiren şeyler 🎨</p>
-  <div class="grid">
-    <div class="card"><div class="ico">🎸</div><h3>Gitar</h3><p>Amatör olarak çalıyorum, her gün biraz daha ilerliyorum.</p><span class="tag">müzik</span><span class="tag l">amatör</span></div>
-    <div class="card"><div class="ico">📖</div><h3>Kitaplar</h3><p>Rus edebiyatı başta olmak üzere okumayı çok seviyorum.</p><span class="tag">edebiyat</span><span class="tag l">Rus klasikleri</span></div>
-    <div class="card"><div class="ico">🌍</div><h3>Diller</h3><p>İngilizce ve işaret dili öğreniyorum.</p><span class="tag">İngilizce</span><span class="tag l">işaret dili</span></div>
+<!-- Aşağıdaki bölümlerin içini app.js doldurur. İçerik: js/data.js -->
+<section id="about" class="sec" aria-labelledby="h-about"><div class="wrap"><header class="sec-head"></header><div id="aboutBody" class="cards"></div></div></section>
+
+<section id="academic" class="sec" aria-labelledby="h-academic"><div class="wrap"><header class="sec-head"></header><div id="academicBody"></div></div></section>
+
+<section id="learning" class="sec" aria-labelledby="h-learning"><div class="wrap"><header class="sec-head"></header>
+  <div id="coursesBody" class="cards"></div>
+  <h3 class="sub-h">🧭 <span id="tlTitle"></span></h3>
+  <ol id="timeline" class="timeline"></ol>
+</div></section>
+
+<section id="literature" class="sec sec-paper" aria-labelledby="h-literature"><div class="wrap"><header class="sec-head"></header>
+  <div class="authors" id="authorsBody"></div>
+  <div class="toolbar" role="group" aria-label="Kitap filtreleri">
+    <div class="chips" id="bookAuthorChips"></div>
+    <div class="chips" id="bookStatusChips"></div>
+    <label class="finder"><span class="sr" id="lblBookQ">Kitap ara</span><input type="search" id="bookQ" autocomplete="off" aria-labelledby="lblBookQ"></label>
   </div>
-</section>
+  <div class="shelf" id="bookShelf" aria-live="polite"></div>
+</div></section>
 
-<section id="iletisim" class="contact reveal">
-  <h2>İletişim</h2>
-  <p class="sub">Benimle bağlantı kurmak istersen:</p>
-  <a class="btn main" href="https://github.com/GITHUB_KULLANICI_ADIN" target="_blank" rel="noopener">🐙 GitHub profilim</a>
-</section>
+<section id="poetry" class="sec" aria-labelledby="h-poetry"><div class="wrap"><header class="sec-head"></header>
+  <div class="cards" id="poemBody"></div>
+  <div class="visit" id="fikretBody"></div>
+</div></section>
 
-<footer>© <span id="yil"></span> Gülşah Sevil · turkuaz & lila ile yapıldı 💜</footer>
+<section id="music" class="sec" aria-labelledby="h-music"><div class="wrap"><header class="sec-head"></header><div id="musicBody"></div></div></section>
 
-<script>
-  // selam döngüsü
-  var hellos=[["Merhaba!","Türkçe"],["Hello!","İngilizce"],["Привет!","Rusça"],["🤟 Merhaba!","İşaret dili"]];
-  var hi=0, el=document.getElementById('hello');
-  function nextHello(){
-    el.innerHTML="<b>"+hellos[hi][0]+"</b> <small>("+hellos[hi][1]+")</small>";
-    hi=(hi+1)%hellos.length;
-  }
-  nextHello(); setInterval(nextHello,2200);
+<section id="theatre" class="sec sec-stage" aria-labelledby="h-theatre"><div class="wrap"><header class="sec-head"></header><div id="theatreBody" class="plays"></div></div></section>
 
-  // kitap notları
-  document.querySelectorAll('.book').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.getElementById('booknote').textContent="📖 "+b.dataset.note;
-    });
-  });
+<section id="photos" class="sec" aria-labelledby="h-photos"><div class="wrap"><header class="sec-head"></header>
+  <div class="chips" id="photoChips" role="group" aria-label="Fotoğraf kategorileri"></div>
+  <div class="masonry" id="photoGrid" aria-live="polite"></div>
+</div></section>
 
-  // el işaretleri
-  var hands=[["🤟","Seni seviyorum","Bu işaret 'seni seviyorum' anlamına gelir."],
-             ["👋","Merhaba","El sallamak selamlaşmanın en kolay yolu."],
-             ["🤲","Lütfen / Yardım","Açık eller, yardım isteme ve sunma hissi verir."],
-             ["✋","Dur","Açık avuç, 'dur' demenin evrensel yolu."],
-             ["🤝","Teşekkürler","Birlikte güçlüyüz!"],
-             ["👍","Tamam","Her şey yolunda."]];
-  var hn=0;
-  document.getElementById('hand').addEventListener('click',function(){
-    hn=(hn+1)%hands.length;
-    this.textContent=hands[hn][0];
-    document.getElementById('signTitle').textContent=hands[hn][1];
-    document.getElementById('signDesc').textContent=hands[hn][2];
-  });
+<section id="route" class="sec" aria-labelledby="h-route"><div class="wrap"><header class="sec-head"></header>
+  <div class="chips" id="placeChips" role="group" aria-label="Rota kategorileri"></div>
+  <div class="map-box"><div id="map" role="region" aria-label="Kültür haritası"></div><p id="mapMsg" class="note" hidden></p></div>
+  <div class="places" id="placeList"></div>
+</div></section>
 
-  // alfabe harfleri
-  var L="ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ".split("");
-  var lw=document.getElementById('letters');
-  L.forEach(function(c){
-    var b=document.createElement('button');
-    b.textContent=c;
-    b.addEventListener('click',function(){
-      document.getElementById('signTitle').textContent="Harf: "+c;
-      document.getElementById('signDesc').textContent="Parmak alfabesindeki "+c+" harfini birlikte öğreniyoruz. ✨";
-    });
-    lw.appendChild(b);
-  });
+<section id="besiktas" class="sec sec-bjk" aria-labelledby="h-besiktas"><div class="wrap"><header class="sec-head"></header><div id="bjkBody"></div></div></section>
 
-  // scroll animasyonu
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')});
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(s){io.observe(s)});
+<section id="karabuk" class="sec" aria-labelledby="h-karabuk"><div class="wrap"><header class="sec-head"></header><div id="karabukBody"></div></div></section>
 
-  document.getElementById('yil').textContent=new Date().getFullYear();
-</script>
+<section id="guitar" class="sec" aria-labelledby="h-guitar"><div class="wrap"><header class="sec-head"></header>
+  <div class="guitar" id="guitarBody"></div>
+  <h3 class="sub-h">🎨 <span id="hobbyTitle"></span></h3>
+  <div class="cards" id="hobbyBody"></div>
+</div></section>
+
+<section id="goals" class="sec" aria-labelledby="h-goals"><div class="wrap"><header class="sec-head"></header><div id="goalsBody"></div></div></section>
+
+<section id="quote" class="sec" aria-labelledby="h-quote"><div class="wrap"><header class="sec-head"></header><div id="quoteBody"></div></div></section>
+
+<section id="games" class="sec" aria-labelledby="h-games"><div class="wrap"><header class="sec-head"></header>
+  <p class="note" id="playNote"></p>
+  <div class="games">
+    <article class="game" id="gQuiz"></article>
+    <article class="game" id="gPersona"></article>
+    <article class="game" id="gMemory"></article>
+    <article class="game" id="gLucky"></article>
+  </div>
+</div></section>
+
+<section id="favorites" class="sec" aria-labelledby="h-favorites"><div class="wrap"><header class="sec-head"></header><div id="favBody"></div></div></section>
+
+<section id="cv" class="sec" aria-labelledby="h-cv"><div class="wrap"><header class="sec-head"></header><div id="cvBody"></div></div></section>
+
+<section id="guestbook" class="sec" aria-labelledby="h-guestbook"><div class="wrap"><header class="sec-head"></header><div id="gbBody"></div></div></section>
+
+<section id="contact" class="sec" aria-labelledby="h-contact"><div class="wrap"><header class="sec-head"></header><div id="contactBody"></div></div></section>
+</main>
+
+<footer class="footer">
+  <p>🌷 <span data-i18n="footer">Merakla ve özenle yapıldı.</span> · © <span id="yr"></span> Gülşah Sevil</p>
+</footer>
+
+<button id="toTop" class="totop" aria-label="Yukarı çık" hidden>↑</button>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Genel arama -->
+<div id="searchDlg" class="dlg" role="dialog" aria-modal="true" aria-label="Ara" hidden>
+  <div class="dlg-box">
+    <div class="dlg-row"><input id="gq" type="search" autocomplete="off" aria-label="Ara"><button class="tbtn" id="gqClose" aria-label="Kapat">✕</button></div>
+    <p class="note" id="gqHint"></p>
+    <ul id="gqRes" class="gq-res"></ul>
+  </div>
+</div>
+
+<!-- Kitap / şiir ayrıntı penceresi -->
+<div id="modal" class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="dlg-box dlg-wide">
+    <button class="tbtn dlg-x" id="mClose" aria-label="Kapat">✕</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici" hidden>
+  <button class="lb-btn lb-x" id="lbClose" aria-label="Kapat">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Önceki">‹</button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Sonraki">›</button>
+</div>
+
+<noscript><p style="padding:2rem;text-align:center">Bu site JavaScript ile çalışır. Lütfen tarayıcınızda JavaScript'i açın.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
