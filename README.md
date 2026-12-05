@@ -1,1192 +1,175 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gülşah Sevil | Sosyal Hizmet & İnteraktif CV</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #FFF9F5;
-            --bg-secondary: #FFFFFF;
-            --bg-card: #FFFFFF;
-            --text-main: #2D2A32;
-            --text-muted: #6E6A75;
-            --accent-coral: #FF7B7B;
-            --accent-peach: #FFB085;
-            --accent-mint: #6BCB77;
-            --accent-lavender: #9D8DF1;
-            --accent-sky: #64DFDF;
-            --accent-yellow: #FFD93D;
-            --border-color: #EFE6E1;
-            --shadow-soft: 0 12px 32px rgba(255, 123, 123, 0.12);
-            --shadow-hover: 0 18px 40px rgba(157, 141, 241, 0.22);
-            --lamp-glow: rgba(255, 217, 61, 0);
-        }
-
-        body.dark-mode {
-            --bg-primary: #14131A;
-            --bg-secondary: #1E1C26;
-            --bg-card: #24212E;
-            --text-main: #F4F1EA;
-            --text-muted: #A9A4B5;
-            --border-color: #343042;
-            --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
-            --shadow-hover: 0 18px 40px rgba(255, 217, 61, 0.18);
-            --lamp-glow: rgba(255, 217, 61, 0.14);
-        }
-
-        body.bjk-theme {
-            --accent-coral: #111111;
-            --accent-lavender: #333333;
-            --accent-mint: #D90429;
-            --accent-peach: #555555;
-        }
-
-        body.dark-mode.bjk-theme {
-            --accent-coral: #FFFFFF;
-            --accent-lavender: #CCCCCC;
-            --accent-mint: #EF233C;
-            --accent-peach: #888888;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            line-height: 1.65;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            right: 0;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle at 88% 8%, var(--lamp-glow) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: 999;
-        }
-
-        h1, h2, h3, .brand-font {
-            font-family: 'Fredoka', sans-serif;
-        }
-
-        .bg-blobs {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            opacity: 0.45;
-            animation: floatBlob 14s infinite alternate ease-in-out;
-        }
-
-        .blob-1 { width: 320px; height: 320px; background: var(--accent-peach); top: -60px; left: -60px; }
-        .blob-2 { width: 280px; height: 280px; background: var(--accent-lavender); bottom: 10%; right: -50px; animation-delay: -4s; }
-        .blob-3 { width: 240px; height: 240px; background: var(--accent-sky); top: 45%; left: 10%; animation-delay: -8s; }
-
-        @keyframes floatBlob {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(35px, 45px) scale(1.12); }
-        }
-
-        .lamp-container {
-            position: fixed;
-            top: 0;
-            right: 36px;
-            z-index: 1001;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .lamp-cord {
-            width: 3px;
-            height: 68px;
-            background: var(--text-main);
-            border-radius: 2px;
-            transform-origin: top center;
-        }
-
-        .lamp-container:active .lamp-cord {
-            height: 86px;
-        }
-
-        .lamp-bulb {
-            width: 34px;
-            height: 34px;
-            background: var(--accent-yellow);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            box-shadow: 0 4px 15px rgba(255, 217, 61, 0.6);
-            border: 2px solid var(--text-main);
-            animation: swingLamp 3.5s infinite ease-in-out;
-        }
-
-        body.dark-mode .lamp-bulb {
-            background: #3A364B;
-            box-shadow: 0 0 25px #FFD93D;
-        }
-
-        .lamp-tooltip {
-            margin-top: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            background: var(--bg-card);
-            padding: 3px 8px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-soft);
-            white-space: nowrap;
-        }
-
-        @keyframes swingLamp {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(4deg); }
-        }
-
-        header {
-            position: sticky;
-            top: 16px;
-            z-index: 900;
-            max-width: 1060px;
-            margin: 16px auto 0;
-            padding: 0 20px;
-        }
-
-        nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(14px);
-            border: 2px solid var(--border-color);
-            border-radius: 50px;
-            padding: 10px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--shadow-soft);
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        body.dark-mode nav {
-            background: rgba(36, 33, 46, 0.88);
-        }
-
-        .logo {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--accent-coral);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 6px 14px;
-            border-radius: 20px;
-        }
-
-        .nav-links a:hover {
-            background: var(--accent-coral);
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .btn-pdf {
-            background: linear-gradient(135deg, var(--accent-coral), var(--accent-lavender));
-            color: #fff !important;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 25px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 6px 16px rgba(255, 123, 123, 0.3);
-        }
-
-        .btn-pdf:hover {
-            transform: scale(1.05) translateY(-2px);
-        }
-
-        main {
-            max-width: 1060px;
-            margin: 0 auto;
-            padding: 32px 20px 80px;
-        }
-
-        section {
-            margin-bottom: 56px;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .section-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            background: var(--accent-yellow);
-            box-shadow: 0 6px 14px rgba(255, 217, 61, 0.35);
-        }
-
-        .section-header h2 {
-            font-size: 1.85rem;
-            color: var(--text-main);
-        }
-
-        .hero-card {
-            background: var(--bg-card);
-            border: 2px solid var(--border-color);
-            border-radius: 32px;
-            padding: 40px;
-            box-shadow: var(--shadow-soft);
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 32px;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-pill {
-            display: inline-block;
-            background: rgba(157, 141, 241, 0.16);
-            color: var(--accent-lavender);
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin-bottom: 14px;
-        }
-
-        .hero-card h1 {
-            font-size: 2.8rem;
-            line-height: 1.15;
-            margin-bottom: 14px;
-        }
-
-        .hero-card h1 span {
-            color: var(--accent-coral);
-        }
-
-        .typing-box {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            min-height: 32px;
-            margin-bottom: 20px;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            background-color: var(--accent-coral);
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-secondary {
-            background: var(--bg-primary);
-            color: var(--text-main);
-            border: 2px solid var(--border-color);
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent-coral);
-            transform: translateY(-3px);
-        }
-
-        .profile-fun-card {
-            background: linear-gradient(145deg, #FFE5EC, #E2ECE9);
-            border-radius: 28px;
-            padding: 28px;
-            text-align: center;
-            color: #2D2A32;
-            position: relative;
-            border: 2px solid #fff;
-            box-shadow: 0 14px 28px rgba(0,0,0,0.06);
-        }
-
-        body.dark-mode .profile-fun-card {
-            background: linear-gradient(145deg, #2E293D, #223034);
-            color: #F4F1EA;
-            border-color: #3D3752;
-        }
-
-        .avatar-circle {
-            width: 104px;
-            height: 104px;
-            margin: 0 auto 14px;
-            border-radius: 50%;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.2rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-            cursor: pointer;
-        }
-
-        .avatar-circle:hover {
-            transform: rotate(12deg) scale(1.08);
-        }
-
-        .bjk-badge-btn {
-            margin-top: 14px;
-            background: #111;
-            color: #fff;
-            border: 2px solid #fff;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .bjk-badge-btn:hover {
-            transform: scale(1.06);
-            background: #D90429;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 2px solid var(--border-color);
-            border-radius: 24px;
-            padding: 26px;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--accent-lavender);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-left: 24px;
-            border-left: 3px dashed var(--accent-coral);
-            margin-bottom: 22px;
-        }
-
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -10px;
-            top: 4px;
-            width: 17px;
-            height: 17px;
-            border-radius: 50%;
-            background: var(--accent-coral);
-            border: 3px solid var(--bg-card);
-        }
-
-        .tag-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .tag {
-            padding: 6px 14px;
-            border-radius: 16px;
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-        .tag-coral { background: rgba(255, 123, 123, 0.16); color: var(--accent-coral); }
-        .tag-mint { background: rgba(107, 203, 119, 0.18); color: #2E8B57; }
-        body.dark-mode .tag-mint { color: #6BCB77; }
-        .tag-lavender { background: rgba(157, 141, 241, 0.18); color: var(--accent-lavender); }
-        .tag-yellow { background: rgba(255, 217, 61, 0.25); color: #B58900; }
-        body.dark-mode .tag-yellow { color: #FFD93D; }
-
-        .skill-bar-wrap {
-            margin-bottom: 16px;
-        }
-
-        .skill-bar-top {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 700;
-            font-size: 0.92rem;
-            margin-bottom: 6px;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 12px;
-            background: var(--bg-primary);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-        }
-
-        .progress-fill {
-            height: 100%;
-            border-radius: 10px;
-            background: linear-gradient(90deg, var(--accent-coral), var(--accent-lavender));
-        }
-
-        .book-card {
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .book-spine {
-            height: 8px;
-            width: 100%;
-            border-radius: 8px;
-            margin-bottom: 14px;
-        }
-
-        .book-quote {
-            margin-top: 14px;
-            padding: 12px;
-            border-radius: 14px;
-            background: var(--bg-primary);
-            font-style: italic;
-            font-size: 0.88rem;
-            display: none;
-            border-left: 4px solid var(--accent-coral);
-        }
-
-        .book-card.open .book-quote {
-            display: block;
-            animation: fadeIn 0.35s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .quiz-box {
-            background: linear-gradient(135deg, rgba(157, 141, 241, 0.14), rgba(255, 176, 133, 0.16));
-            border: 2px dashed var(--accent-lavender);
-            border-radius: 28px;
-            padding: 30px;
-        }
-
-        .quiz-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .quiz-btn {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 2px solid var(--border-color);
-            padding: 12px 16px;
-            border-radius: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .quiz-btn:hover {
-            border-color: var(--accent-coral);
-            transform: scale(1.02);
-        }
-
-        .quiz-btn.correct {
-            background: #6BCB77;
-            color: #fff;
-            border-color: #6BCB77;
-        }
-
-        .quiz-btn.wrong {
-            background: #FF7B7B;
-            color: #fff;
-            border-color: #FF7B7B;
-        }
-
-        .sign-demo-box {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-top: 16px;
-            padding: 16px;
-            background: var(--bg-primary);
-            border-radius: 20px;
-        }
-
-        .sign-hand {
-            font-size: 2.6rem;
-            background: var(--bg-card);
-            width: 68px;
-            height: 68px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-soft);
-            cursor: pointer;
-        }
-
-        .sign-hand:hover {
-            transform: scale(1.15) rotate(-8deg);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 24px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px;
-            background: var(--bg-primary);
-            border-radius: 18px;
-            margin-bottom: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .contact-item:hover {
-            transform: translateX(6px);
-            background: rgba(255, 123, 123, 0.14);
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border-radius: 16px;
-            border: 2px solid var(--border-color);
-            background: var(--bg-primary);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.95rem;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-lavender);
-        }
-
-        .particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            font-size: 22px;
-            animation: flyUp 1.6s ease-out forwards;
-        }
-
-        @keyframes flyUp {
-            0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
-            100% { opacity: 0; transform: translateY(-160px) scale(1.4) rotate(25deg); }
-        }
-
-        footer {
-            text-align: center;
-            padding: 28px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 2px dashed var(--border-color);
-        }
-
-        @media (max-width: 780px) {
-            .hero-card, .contact-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-card h1 {
-                font-size: 2.2rem;
-            }
-            .lamp-container {
-                right: 14px;
-            }
-        }
-
-        @media print {
-            body {
-                background: #FFFFFF !important;
-                color: #111111 !important;
-                font-size: 11pt;
-            }
-            .bg-blobs, .lamp-container, header, .quiz-box, .btn-pdf, .btn-secondary, .bjk-badge-btn, form, .sign-demo-box, footer {
-                display: none !important;
-            }
-            main {
-                padding: 0 !important;
-                max-width: 100% !important;
-            }
-            section {
-                margin-bottom: 18px !important;
-                break-inside: avoid;
-            }
-            .hero-card, .card {
-                box-shadow: none !important;
-                border: 1px solid #CCCCCC !important;
-                padding: 16px !important;
-                border-radius: 12px !important;
-                background: #FFFFFF !important;
-            }
-            .hero-card {
-                grid-template-columns: 1fr !important;
-            }
-            .profile-fun-card {
-                display: none !important;
-            }
-            .book-quote {
-                display: block !important;
-                background: #F7F7F7 !important;
-            }
-            h1 { font-size: 20pt !important; }
-            h2 { font-size: 14pt !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gülşah Sevil | Kişisel CV</title>
+<meta name="description" content="Gülşah Sevil – Sosyal Hizmet öğrencisi. CV, fotoğraf galerisi ve oyunlar.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#10c9c3;--b:#ff5fa2;--c:#8b5cf6;--bg:#f0fffe;--fg:#17323a;--card:#fff}
+body.dark{--bg:#0b1622;--fg:#e8fbff;--card:#142536}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;transition:.4s}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:var(--card);box-shadow:0 4px 20px #0002;padding:10px;display:flex;gap:6px;align-items:center;justify-content:safe center;overflow-x:auto;white-space:nowrap}
+nav>*{flex:none}
+nav a{color:var(--fg);text-decoration:none;font-size:13px;padding:4px 8px}
+button,.btn,input,textarea{font:inherit;border-radius:30px;border:2px solid var(--a);padding:7px 15px;background:var(--card);color:var(--fg)}
+button,.btn{cursor:pointer;transition:.2s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover,button.on{background:linear-gradient(45deg,var(--a),var(--c));color:#fff;transform:translateY(-2px)}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;color:#fff;background:linear-gradient(-45deg,var(--a),var(--c),var(--b),#ffb347);background-size:400% 400%;animation:g 12s ease infinite}
+@keyframes g{50%{background-position:100% 50%}}
+h1{font-size:clamp(40px,9vw,86px);text-shadow:0 6px 25px #0004}
+#type{font-size:20px;min-height:34px}
+section{max-width:1000px;margin:auto;padding:60px 16px;opacity:0;transform:translateY(40px);transition:.8s}
+section.show{opacity:1;transform:none}
+h2{font-size:30px;margin-bottom:20px;text-align:center;background:linear-gradient(90deg,var(--a),var(--c),var(--b));-webkit-background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);padding:20px;border-radius:22px;box-shadow:0 8px 30px #10c9c333;border-top:5px solid var(--a);transition:.3s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--b)}
+.center{text-align:center}.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.poem{font-family:'Dancing Script',cursive;font-size:clamp(23px,4vw,34px);text-align:center}
+.poem span{display:block;opacity:0;transform:translateX(-30px);transition:1s}
+.show .poem span{opacity:1;transform:none}
+.show .poem span:nth-child(2){transition-delay:.8s}.show .poem span:nth-child(3){transition-delay:1.6s}.show .poem span:nth-child(4){transition-delay:2.4s}
+.stage{position:relative;height:520px;border-radius:22px;overflow:hidden;background:#12104a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.curtain{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8d0f35 0 22px,#c2184f 22px 44px);transition:2s;z-index:2}
+.l{left:0}.r{right:0}.open .l{transform:translateX(-100%)}.open .r{transform:translateX(100%)}
+.stage button.top{position:absolute;z-index:3;bottom:20px}
+.pink{color:#ff9be0;font-size:70px;letter-spacing:14px}
+.fog{position:relative;max-width:360px;margin:auto}.fog img{width:100%;display:block;border-radius:18px;filter:blur(18px) grayscale(1);transition:4s}.fog.clear img{filter:none}
+.sea{position:relative;height:130px;border-radius:18px;overflow:hidden;background:linear-gradient(#ffb36b,#6a5acd 55%,#0d4f6b 56%);margin-top:16px}
+.sea b{position:absolute;font-size:46px;top:35px;animation:s 18s linear infinite}
+@keyframes s{from{left:-60px;transform:scale(1)}to{left:100%;transform:scale(.3)}}
+#gal{columns:3 200px;column-gap:12px}
+#gal figure{break-inside:avoid;margin-bottom:12px;cursor:zoom-in;overflow:hidden;border-radius:16px}
+#gal img{width:100%;display:block;transition:.5s}#gal img:hover{transform:scale(1.07)}
+#lb{position:fixed;inset:0;background:#000e;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#lb img{max-width:94vw;max-height:76vh;border-radius:10px}
+.strings div{height:22px;cursor:pointer;background:linear-gradient(transparent 10px,#d9a441 10px 12px,transparent 12px)}
+.strings div.v{animation:v .08s 8}@keyframes v{50%{transform:translateY(4px)}}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:auto}
+.mem div{aspect-ratio:1;border-radius:14px;background:linear-gradient(45deg,var(--a),var(--b));cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:30px;background-size:cover;background-position:center}
+.tl{border-left:4px solid var(--a);padding-left:20px}.tl p{margin-bottom:16px}
+.conf{position:fixed;top:-20px;z-index:40;pointer-events:none;animation:f 2.5s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(720deg)}}
+footer{text-align:center;padding:30px}
+@media print{nav,#bar,.noprint,header button,#photos,.curtain,.stage button,.fog,.sea,#yt{display:none!important}.stage{height:auto;background:#fff;color:#000}.pink{color:#c2184f}#type{font-size:0}#type::after{content:"Sosyal Hizmet Öğrencisi";font-size:18px}#gh::after{content:" "attr(href)}section{opacity:1;transform:none;padding:12px}header{min-height:0;animation:none;background:#fff;color:#000}h2{color:#087f7b}.poem span{opacity:1;transform:none}body{background:#fff;color:#000}}
+</style>
 </head>
 <body>
+<div id="bar"></div>
+<nav>
+<a href="#about" data-en="About">Hakkımda</a><a href="#life" data-en="Outlook">Bakışım</a><a href="#theatre" data-en="Theatre">Tiyatro</a><a href="#poetry" data-en="Poetry">Şiir</a><a href="#music" data-en="Music">Müzik</a><a href="#photos" data-en="Gallery">Galeri</a><a href="#games" data-en="Games">Oyunlar</a><a href="#contact" data-en="Contact">İletişim</a>
+<input id="q" placeholder="🔍 Ara / Search" size="12">
+<button id="lang">EN</button><button id="mode">🌙</button><input type="color" id="color" value="#10c9c3" title="Renk" style="width:54px;height:40px">
+</nav>
 
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+<header>
+<div style="font-size:60px">🌷📚🎸📷</div>
+<h1>Gülşah Sevil</h1>
+<p id="type"></p>
+<div class="row"><button onclick="print()" data-en="📄 Save CV as PDF / Print">📄 CV'yi PDF indir / Yazdır</button><button onclick="party()" data-en="🎉 Surprise">🎉 Sürpriz</button></div>
+</header>
 
-    <div class="lamp-container" id="lampSwitch" title="Işığı kapatmak veya açmak için ipi çek!">
-        <div class="lamp-cord"></div>
-        <div class="lamp-bulb" id="lampIcon">💡</div>
-        <div class="lamp-tooltip" id="lampLabel">Işığı Kapat</div>
-    </div>
+<section id="about"><h2 data-en="About Me">Hakkımda</h2>
+<div class="grid">
+<div class="card">🎓<h3 data-en="Education">Eğitim</h3><p data-en="Istanbul Sabahattin Zaim University, Social Work, 2nd year (since 2025)">İstanbul Sabahattin Zaim Üniversitesi, Sosyal Hizmet, 2. sınıf (2025 – devam ediyor)</p></div>
+<div class="card">🤟<h3 data-en="Turkish Sign Language">Türk İşaret Dili</h3><p data-en="Course in progress. Certificate not yet received (expected in about 2 months).">Kurs devam ediyor. Sertifika henüz alınmadı (yaklaşık 2 ay sonra bekleniyor).</p></div>
+<div class="card">🇬🇧<h3 data-en="English">İngilizce</h3><p data-en="Attending an English course">İngilizce kursuna devam ediyorum</p></div>
+<div class="card">📚<h3 data-en="Russian Classics">Rus Klasikleri</h3><p data-en="Dostoevsky and Tolstoy. Crime and Punishment, Anna Karenina, The Brothers Karamazov">Dostoyevski ve Tolstoy. Suç ve Ceza, Anna Karenina, Karamazov Kardeşler</p></div>
+<div class="card">📷<h3 data-en="Interests">İlgi Alanlarım</h3><p data-en="Photography, museums, theatre, amateur guitar">Fotoğrafçılık, müze gezileri, tiyatro, amatör gitar</p></div>
+<div class="card">🦅<h3 data-en="A little more">Biraz daha</h3><p data-en="From Karabük, Beşiktaş fan">Karabüklüyüm, Beşiktaşlıyım</p></div>
+</div>
+<h2 style="margin-top:40px" data-en="Timeline">Zaman Çizelgesi</h2>
+<div class="tl"><p><b>2025</b> 🎓 <span data-en="Started Social Work at university">Üniversitede Sosyal Hizmet bölümüne başladım</span></p><p><b data-en="Now">Şimdi</b> 🤟 <span data-en="Sign language and English courses">İşaret dili ve İngilizce kursları</span></p><p><b data-en="Soon">Yakında</b> 📜 <span data-en="Sign language certificate (goal)">İşaret dili sertifikası (hedef)</span></p></div>
+</section>
 
-    <header>
-        <nav>
-            <a href="#hakkimda" class="logo">✨ Gülşah Sevil</a>
-            <div class="nav-links">
-                <a href="#hakkimda">Hakkımda</a>
-                <a href="#egitim">Eğitim & Dil</a>
-                <a href="#kitaplik">Rus Klasikleri</a>
-                <a href="#etkinlik">Mini Oyun</a>
-                <a href="#iletisim">İletişim</a>
-                <button class="btn-pdf" onclick="downloadPDF()">📄 PDF İndir</button>
-            </div>
-        </nav>
-    </header>
+<section id="life"><h2 data-en="My Outlook on Life">Hayata Bakışım</h2>
+<div class="card poem"><span>Bir tebessüm olmak isterim başka yüzlerde,</span><span>Ama önce kendi içimde açmalı çiçekler.</span><span>Huzurla yürüsün isterim günlerim,</span><span>Ardımda tek bir “keşke” kalmadan. 🌷</span></div></section>
 
-    <main>
-        <section id="hakkimda">
-            <div class="hero-card">
-                <div>
-                    <span class="hero-pill">🌸 Sosyal Hizmet Uzman Adayı</span>
-                    <h1>Merhaba, ben <span>Gülşah Sevil!</span></h1>
-                    <div class="typing-box">
-                        <span id="typingText"></span><span class="cursor">|</span>
-                    </div>
-                    <p style="color: var(--text-muted); margin-bottom: 22px;">
-                        İstanbul Sabahattin Zaim Üniversitesi <strong>Sosyal Hizmet 2. sınıf</strong> öğrencisiyim. İnsan hikayelerine dokunmayı, empati kurmayı ve toplumsal fayda üretmeyi seviyorum. Boş zamanlarımda Dostoyevski ve Tolstoy'un derin dünyalarında kayboluyor, işaret diliyle engelsiz iletişim kurmaya hazırlanıyor ve Beşiktaş maçlarında sesim kısılana kadar takımımı destekliyorum!
-                    </p>
-                    <div class="hero-actions">
-                        <button class="btn-pdf" onclick="downloadPDF()">⬇️ Özgeçmişi PDF Olarak Kaydet</button>
-                        <a href="#iletisim" class="btn-secondary">💌 Bana Ulaş</a>
-                    </div>
-                </div>
+<section id="theatre"><h2 data-en="My Theatre Corner">Tiyatro Köşem</h2>
+<div class="stage" id="stage"><div class="curtain l"></div><div class="curtain r"></div>
+<div><div class="pink">TOZ</div><h3 data-en="A one-woman giant cast 👏">Tek kişilik dev bir kadro 👏</h3><p>Zerrin Tekindor</p><p style="margin-top:16px" data-en="What Toz left me: however much we try to escape fate, it catches us somehow. We cannot fully break away from the family we grew up in; part of us stays there.">“Toz'dan bana kalan: İnsan kaderinden ne kadar kaçmak istese de kıyısından köşesinden yakalanıyor. İçinde büyüdüğü aileden tam kopamıyor; bir yanı hep orada takılı kalıyor.”</p></div>
+<button class="top" onclick="stage.classList.toggle('open')" data-en="🎭 Curtain">🎭 Perdeyi aç / kapat</button></div>
+<div class="row noprint"><button onclick="show('toz')" data-en="See my Toz photos">Toz fotoğraflarını gör 📸</button></div></section>
 
-                <div class="profile-fun-card">
-                    <div class="avatar-circle" id="avatarEmoji" onclick="celebrate(event, ['🌸','📚','🦅','🤟','✨'])" title="Bana tıkla!">
-                        👩‍🎓
-                    </div>
-                    <h3 style="font-size: 1.4rem; margin-bottom: 4px;">Gülşah Sevil</h3>
-                    <p style="font-size: 0.9rem; opacity: 0.85;">İSÜ Sosyal Hizmet • 2. Sınıf</p>
-                    <div class="tag-row" style="justify-content: center; margin-top: 12px;">
-                        <span class="tag tag-coral">📚 Kitap Kurdu</span>
-                        <span class="tag tag-mint">🤟 İşaret Dili</span>
-                        <span class="tag tag-lavender">🇬🇧 İngilizce</span>
-                    </div>
-                    <button class="bjk-badge-btn" id="bjkToggleBtn" onclick="toggleBesiktasMode(event)">
-                        🦅 Karakartal Modunu Aç
-                    </button>
-                </div>
-            </div>
-        </section>
+<section id="poetry"><h2 data-en="Poetry Corner">Şiir Köşem</h2>
+<div class="grid"><div class="card center"><h3>Tevfik Fikret – Sis 🌫️</h3><div class="fog" id="fog"><img src="images/asiyan13.jpg" alt="Sisli deniz tablosu"></div><div class="row noprint"><button onclick="fog.classList.toggle('clear')" data-en="Clear the fog">Sisi dağıt</button><button onclick="show('asiyan')" data-en="Aşiyan Museum">Aşiyan Müzesi</button></div></div>
+<div class="card center"><h3>Yahya Kemal – Sessiz Gemi ⚓</h3><div class="sea"><b>⛵</b></div><p style="margin-top:14px" data-en="One of my favourite poems.">En sevdiğim şiirlerden.</p><div class="row noprint"><button onclick="show('yahya')" data-en="My visit to his grave">Kabir ziyaretim 🌹</button></div></div></div></section>
 
-        <section id="egitim">
-            <div class="section-header">
-                <div class="section-badge">🎓</div>
-                <h2>Eğitim & Kişisel Gelişim</h2>
-            </div>
+<section id="music"><h2 data-en="Music & Guitar">Müzik ve Gitar</h2>
+<div class="card center"><h3>Barış Manço 💛</h3><p data-en="My favourite singer. Favourite song: Kol Düğmeleri. I also visited his house.">En sevdiğim şarkıcı. En sevdiğim şarkı: Kol Düğmeleri. Evini de ziyaret ettim.</p><div id="yt"></div><div class="row noprint"><button id="play" data-en="▶️ Listen to Kol Düğmeleri">▶️ Kol Düğmeleri'ni dinle</button><button onclick="show('manco')" data-en="Photos from his house">Evinden fotoğraflar</button></div></div>
+<div class="card center noprint" style="margin-top:16px"><h3 data-en="🎸 Virtual Guitar">🎸 Sanal Gitar</h3><div class="strings" id="str"></div><div class="row" id="chords"></div><button id="guess" data-en="🎧 Guess the chord">🎧 Akoru bil oyunu</button><p id="gmsg"></p></div></section>
 
-            <div class="grid-2">
-                <div class="card">
-                    <h3 style="margin-bottom: 18px; color: var(--accent-coral);">Akademik & Sertifika Yolculuğum</h3>
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <span class="tag tag-lavender">Devam Ediyor • 2. Sınıf</span>
-                        <h4 style="margin-top: 6px; font-size: 1.1rem;">İstanbul Sabahattin Zaim Üniversitesi</h4>
-                        <p style="font-size: 0.92rem; color: var(--text-muted);">Sosyal Hizmet Lisans Programı — İnsan hakları, sosyal politika, birey ve toplum odaklı vaka çalışmaları üzerine akademik eğitim.</p>
-                    </div>
+<section id="map" class="noprint"><h2 data-en="My Culture Map">Kültür Haritam</h2><p class="center" data-en="Tap a stop and see my photos">Bir durağa dokun, fotoğraflarımı gör</p>
+<div class="grid"><button onclick="show('saray')">📍 🏛️ <span data-en="Palaces">Saraylar</span></button><button onclick="show('asiyan')">📍 🖋️ <span data-en="Aşiyan Museum">Aşiyan Müzesi</span></button><button onclick="show('manco')">📍 🎤 <span data-en="Barış Manço House">Barış Manço Evi</span></button><button onclick="show('istanbul')">📍 🌉 <span data-en="Istanbul">İstanbul</span></button><button onclick="show('bursa')">📍 ❄️ Bursa</button><button onclick="party()">🏡 <span data-en="Karabük, my hometown">Memleketim Karabük</span></button></div></section>
 
-                    <div class="timeline-item">
-                        <div class="timeline-dot" style="background: var(--accent-mint);"></div>
-                        <span class="tag tag-mint">⏳ Sertifikaya Son 1 Ay!</span>
-                        <h4 style="margin-top: 6px; font-size: 1.1rem;">Türk İşaret Dili (TİD) Eğitimi</h4>
-                        <p style="font-size: 0.92rem; color: var(--text-muted);">İşitme engelli bireylerle aracısız, doğrudan ve empatik iletişim kurabilmek amacıyla aktif eğitim alıyorum. 1 ay içinde resmi sertifikamı almaya hak kazanacağım.</p>
-                    </div>
+<section id="photos"><h2 data-en="Through My Lens">Objektifimden</h2><div class="row noprint" id="filters"></div><div id="gal"></div></section>
 
-                    <div class="timeline-item">
-                        <div class="timeline-dot" style="background: var(--accent-yellow);"></div>
-                        <span class="tag tag-yellow">Aktif Dil Eğitimi</span>
-                        <h4 style="margin-top: 6px; font-size: 1.1rem;">İngilizce Dil Kursu</h4>
-                        <p style="font-size: 0.92rem; color: var(--text-muted);">Uluslararası sosyal hizmet literatürünü takip etmek ve küresel projelerde yer alabilmek için İngilizce becerilerimi düzenli olarak geliştiriyorum.</p>
-                    </div>
-                </div>
+<section id="games" class="noprint"><h2 data-en="Play With Me">Benimle Oyna</h2>
+<div class="card center"><h3 data-en="🧠 How well do you know me?">🧠 Beni ne kadar tanıyorsun?</h3><div id="quiz"></div></div>
+<div class="card center" style="margin-top:16px"><h3 data-en="🃏 Memory Game">🃏 Hafıza Oyunu</h3><p id="mmsg"></p><div class="mem" id="mem"></div><div class="row"><button onclick="memory()" data-en="Restart">Yeniden başlat</button></div></div>
+<div class="card center" style="margin-top:16px"><h3 data-en="🤟 Sign Language Cards">🤟 İşaret Dili Kartları</h3><p data-en="My own hand photos are coming soon.">Kendi elimle çekeceğim harf fotoğrafları yakında burada.</p><div class="row" id="sign"></div></div></section>
 
-                <div class="card">
-                    <h3 style="margin-bottom: 18px; color: var(--accent-lavender);">Yetkinlik & İletişim Becerileri</h3>
-                    
-                    <div class="skill-bar-wrap">
-                        <div class="skill-bar-top">
-                            <span>Empati & Aktif Dinleme</span>
-                            <span>%98</span>
-                        </div>
-                        <div class="progress-track">
-                            <div class="progress-fill" style="width: 98%;"></div>
-                        </div>
-                    </div>
+<section id="contact"><h2 data-en="Contact">İletişim</h2><div class="card center"><a class="btn" id="gh" target="_blank">🐙 GitHub</a>
+<div class="noprint" style="margin-top:20px"><h3 data-en="📝 Guestbook">📝 Ziyaretçi Defteri</h3><p><small data-en="Notes are saved only on your own device.">Notlar yalnızca yazan kişinin kendi cihazında saklanır.</small></p><textarea id="note" rows="2" style="width:100%;border-radius:16px"></textarea><div class="row"><button id="save" data-en="Save">Kaydet</button></div><div id="notes"></div></div></div></section>
+<footer>💙 Gülşah Sevil</footer>
+<div id="lb"><img id="big" alt=""><p id="cap"></p><div class="row"><button onclick="step(-1)">◀</button><button onclick="lb.style.display='none'">✖</button><button onclick="step(1)">▶</button></div></div>
 
-                    <div class="skill-bar-wrap">
-                        <div class="skill-bar-top">
-                            <span>Türk İşaret Dili (Sertifika Aşamasında)</span>
-                            <span>%90</span>
-                        </div>
-                        <div class="progress-track">
-                            <div class="progress-fill" style="width: 90%; background: linear-gradient(90deg, #6BCB77, #64DFDF);"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-bar-wrap">
-                        <div class="skill-bar-top">
-                            <span>İngilizce (Kursta Gelişim)</span>
-                            <span>%75</span>
-                        </div>
-                        <div class="progress-track">
-                            <div class="progress-fill" style="width: 75%; background: linear-gradient(90deg, #9D8DF1, #FFB085);"></div>
-                        </div>
-                    </div>
-
-                    <div class="sign-demo-box">
-                        <div class="sign-hand" onclick="showSignMessage('Merhaba! Ben Gülşah 👋')">👋</div>
-                        <div class="sign-hand" onclick="showSignMessage('Seni Seviyorum / Destekliyorum 🤟')">🤟</div>
-                        <div class="sign-hand" onclick="showSignMessage('Teşekkür Ederim 🙏')">🙏</div>
-                        <div style="flex: 1; min-width: 160px;">
-                            <strong style="font-size: 0.9rem; display: block;">🤟 İşaret Dili Köşesi</strong>
-                            <span id="signResultText" style="font-size: 0.85rem; color: var(--text-muted);">El işaretlerine tıklayarak anlamlarını gör!</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="kitaplik">
-            <div class="section-header">
-                <div class="section-badge">📚</div>
-                <h2>Rus Klasikleri Başucu Kitaplığım</h2>
-            </div>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">
-                İnsan psikolojisini en derin katmanlarıyla anlamamı sağlayan favori eserlerim. <strong>Kitap kartlarının üzerine tıklayarak</strong> sevdiğim alıntıları okuyabilirsin!
-            </p>
-
-            <div class="grid-2">
-                <div class="card book-card" onclick="toggleBook(this)">
-                    <div>
-                        <div class="book-spine" style="background: var(--accent-coral);"></div>
-                        <span class="tag tag-coral">Fyodor Dostoyevski</span>
-                        <h3 style="margin-top: 8px;">Suç ve Ceza</h3>
-                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Vicdan, adalet ve insan ruhunun karanlık dehlizlerinden aydınlığa çıkış mücadelesi.</p>
-                    </div>
-                    <div class="book-quote">
-                        “Acı ve ıstırap, büyük bir bilinç ve derin bir yürek için her zaman kaçınılmazdır.”
-                    </div>
-                </div>
-
-                <div class="card book-card" onclick="toggleBook(this)">
-                    <div>
-                        <div class="book-spine" style="background: var(--accent-lavender);"></div>
-                        <span class="tag tag-lavender">Fyodor Dostoyevski</span>
-                        <h3 style="margin-top: 8px;">Karamazov Kardeşler</h3>
-                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">İnanç, şüphe, aile bağları ve insan doğasının en çarpıcı felsefi sorgulaması.</p>
-                    </div>
-                    <div class="book-quote">
-                        “Her şeyden önce kendinize yalan söylemeyin. Kendine yalan söyleyen ve kendi yalanını dinleyen kişi, ne kendinde ne de çevresinde hiçbir gerçeği ayırt edemeyecek hale gelir.”
-                    </div>
-                </div>
-
-                <div class="card book-card" onclick="toggleBook(this)">
-                    <div>
-                        <div class="book-spine" style="background: var(--accent-mint);"></div>
-                        <span class="tag tag-mint">Lev Tolstoy</span>
-                        <h3 style="margin-top: 8px;">Anna Karenina</h3>
-                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Toplum baskısı, tutku, aile ve bireyin içsel çatışmalarının muazzam bir portresi.</p>
-                    </div>
-                    <div class="book-quote">
-                        “Bütün mutlu aileler birbirine benzer; her mutsuz aileninse kendine özgü bir mutsuzluğu vardır.”
-                    </div>
-                </div>
-
-                <div class="card book-card" onclick="toggleBook(this)">
-                    <div>
-                        <div class="book-spine" style="background: var(--accent-sky);"></div>
-                        <span class="tag tag-yellow">Fyodor Dostoyevski</span>
-                        <h3 style="margin-top: 8px;">Beyaz Geceler</h3>
-                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Petersburg gecelerinde yalnızlık, hayalperestlik ve saf sevginin dört gecelik naif hikayesi.</p>
-                    </div>
-                    <div class="book-quote">
-                        “Bir dakikalık mutluluk! Bir insanın bütün ömrüne yetmez mi bu?”
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="etkinlik">
-            <div class="section-header">
-                <div class="section-badge">🎯</div>
-                <h2>Mini Etkinlik: Gülşah'ı Tanı!</h2>
-            </div>
-
-            <div class="quiz-box">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-                    <h3 id="quizQuestion">Soru 1/3: Gülşah'ın tuttuğu ve rengiyle gurur duyduğu futbol takımı hangisidir?</h3>
-                    <span class="tag tag-coral" id="quizScoreBadge">Skor: 0 / 3</span>
-                </div>
-                <p style="font-size: 0.9rem; color: var(--text-muted);" id="quizSub">Bakalım sayfamı dikkatli incelemiş misin? Doğru şıkkı seç!</p>
-                
-                <div class="quiz-options" id="quizOptions"></div>
-                <div id="quizFeedback" style="margin-top: 16px; font-weight: 700;"></div>
-            </div>
-        </section>
-
-        <section id="iletisim">
-            <div class="section-header">
-                <div class="section-badge">💌</div>
-                <h2>İletişim & Bağlantılar</h2>
-            </div>
-
-            <div class="contact-grid">
-                <div class="card">
-                    <h3 style="margin-bottom: 14px;">Birlikte Güzel İşler Yapalım!</h3>
-                    <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px;">
-                        Sosyal hizmet projeleri, gönüllülük çalışmaları, kitap önerileri veya staj imkanları için bana her zaman ulaşabilirsin.
-                    </p>
-
-                    <a href="mailto:gulsah.sevil@ornekmail.com" class="contact-item">
-                        <span>📧</span>
-                        <div>
-                            <div style="font-size: 0.8rem; color: var(--text-muted);">E-Posta Adresim</div>
-                            <div>gulsah.sevil@ornekmail.com</div>
-                        </div>
-                    </a>
-
-                    <div class="contact-item">
-                        <span>🏫</span>
-                        <div>
-                            <div style="font-size: 0.8rem; color: var(--text-muted);">Üniversite & Bölüm</div>
-                            <div>İstanbul Sabahattin Zaim Üni. • Sosyal Hizmet</div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <span>📍</span>
-                        <div>
-                            <div style="font-size: 0.8rem; color: var(--text-muted);">Konum</div>
-                            <div>İstanbul, Türkiye</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3 style="margin-bottom: 14px;">Hızlı Mesaj Bırak ✨</h3>
-                    <form onsubmit="handleContactSubmit(event)">
-                        <div class="form-group">
-                            <input type="text" id="senderName" placeholder="Adınız / Kurumunuz" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="senderEmail" placeholder="E-posta adresiniz" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea rows="3" id="senderMsg" placeholder="Mesajınız veya kitap öneriniz..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn-pdf" style="width: 100%; justify-content: center; padding: 12px;">
-                            🚀 Mesajı Gönder
-                        </button>
-                    </form>
-                    <div id="formSuccessMsg" style="display: none; margin-top: 12px; color: var(--accent-mint); font-weight: 700; text-align: center;">
-                        🎉 Harika! Mesajın Gülşah'a iletilmek üzere hazırlandı!
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>✨ Gülşah Sevil tarafından sevgi, empati ve bolca Rus klasiği eşliğinde tasarlandı</p>
-    </footer>
-
-    <script>
-        const phrases = [
-            "Sosyal Hizmet 2. Sınıf Öğrencisi 🎓",
-            "Rus Klasikleri Tutkunu 📚",
-            "İşaret Dili Öğrencisi (Sertifikaya 1 Ay!) 🤟",
-            "Koyu Bir Beşiktaşlı 🦅",
-            "İngilizce Yolcusu 🌍"
-        ];
-        let phraseIdx = 0;
-        let charIdx = 0;
-        let isDeleting = false;
-        const typingEl = document.getElementById("typingText");
-
-        function typeLoop() {
-            const current = phrases[phraseIdx];
-            if (isDeleting) {
-                typingEl.textContent = current.substring(0, charIdx - 1);
-                charIdx--;
-            } else {
-                typingEl.textContent = current.substring(0, charIdx + 1);
-                charIdx++;
-            }
-
-            let speed = isDeleting ? 45 : 85;
-            if (!isDeleting && charIdx === current.length) {
-                speed = 1600;
-                isDeleting = true;
-            } else if (isDeleting && charIdx === 0) {
-                isDeleting = false;
-                phraseIdx = (phraseIdx + 1) % phrases.length;
-                speed = 350;
-            }
-            setTimeout(typeLoop, speed);
-        }
-        typeLoop();
-
-        const lampSwitch = document.getElementById("lampSwitch");
-        const lampIcon = document.getElementById("lampIcon");
-        const lampLabel = document.getElementById("lampLabel");
-
-        lampSwitch.addEventListener("click", () => {
-            document.body.classList.toggle("dark-mode");
-            const isDark = document.body.classList.contains("dark-mode");
-            lampIcon.textContent = isDark ? "🌙" : "💡";
-            lampLabel.textContent = isDark ? "Işığı Aç" : "Işığı Kapat";
-        });
-
-        function toggleBesiktasMode(e) {
-            document.body.classList.toggle("bjk-theme");
-            const btn = document.getElementById("bjkToggleBtn");
-            const isBjk = document.body.classList.contains("bjk-theme");
-            btn.textContent = isBjk ? "🌸 Pastel Renklere Dön" : "🦅 Karakartal Modunu Aç";
-            celebrate(e, ["🦅", "⚫", "⚪", "🏆"]);
-        }
-
-        function celebrate(e, emojis) {
-            const x = e.clientX || window.innerWidth / 2;
-            const y = e.clientY || window.innerHeight / 2;
-            for (let i = 0; i < 12; i++) {
-                const p = document.createElement("div");
-                p.className = "particle";
-                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                p.style.left = (x + (Math.random() - 0.5) * 140) + "px";
-                p.style.top = (y + (Math.random() - 0.5) * 60) + "px";
-                document.body.appendChild(p);
-                setTimeout(() => p.remove(), 1600);
-            }
-        }
-
-        function toggleBook(card) {
-            card.classList.toggle("open");
-        }
-
-        function showSignMessage(msg) {
-            document.getElementById("signResultText").textContent = msg;
-        }
-
-        function downloadPDF() {
-            document.querySelectorAll(".book-card").forEach(c => c.classList.add("open"));
-            window.print();
-        }
-
-        const quizData = [
-            {
-                q: "Soru 1/3: Gülşah'ın tuttuğu ve rengiyle gurur duyduğu futbol takımı hangisidir?",
-                options: ["Beşiktaş 🦅", "Galatasaray", "Fenerbahçe", "Trabzonspor"],
-                answer: 0
-            },
-            {
-                q: "Soru 2/3: Gülşah hangi eğitimin sertifikasını 1 ay içinde alacak?",
-                options: ["Rusça", "Türk İşaret Dili 🤟", "Gitar Kursu", "Fotoğrafçılık"],
-                answer: 1
-            },
-            {
-                q: "Soru 3/3: Aşağıdakilerden hangisi Gülşah'ın favori kitap türlerinden biridir?",
-                options: ["Bilim Kurgu", "Rus Klasikleri 📚", "Yemek Tarifleri", "Gezi Rehberleri"],
-                answer: 1
-            }
-        ];
-
-        let currentQ = 0;
-        let score = 0;
-
-        function renderQuiz() {
-            const qObj = quizData[currentQ];
-            document.getElementById("quizQuestion").textContent = qObj.q;
-            const optionsDiv = document.getElementById("quizOptions");
-            optionsDiv.innerHTML = "";
-            document.getElementById("quizFeedback").textContent = "";
-
-            qObj.options.forEach((opt, idx) => {
-                const btn = document.createElement("button");
-                btn.className = "quiz-btn";
-                btn.textContent = opt;
-                btn.onclick = (e) => checkAnswer(idx, btn, e);
-                optionsDiv.appendChild(btn);
-            });
-        }
-
-        function checkAnswer(selectedIdx, btn, e) {
-            const qObj = quizData[currentQ];
-            const allBtns = document.querySelectorAll(".quiz-btn");
-            allBtns.forEach(b => b.disabled = true);
-
-            if (selectedIdx === qObj.answer) {
-                btn.classList.add("correct");
-                score++;
-                document.getElementById("quizScoreBadge").textContent = `Skor: ${score} / 3`;
-                document.getElementById("quizFeedback").textContent = "🎉 Harikasın! Tam isabet!";
-                celebrate(e, ["🎉", "✨", "🌸"]);
-            } else {
-                btn.classList.add("wrong");
-                allBtns[qObj.answer].classList.add("correct");
-                document.getElementById("quizFeedback").textContent = "😅 Küçük bir ipucu: Yukarıdaki bölümlerde gizli!";
-            }
-
-            setTimeout(() => {
-                currentQ++;
-                if (currentQ < quizData.length) {
-                    renderQuiz();
-                } else {
-                    document.getElementById("quizQuestion").textContent = `🏆 Tebrikler! Testi ${score}/3 skorla tamamladın!`;
-                    document.getElementById("quizSub").textContent = "Gülşah'ı yakından tanıdığın için teşekkürler.";
-                    document.getElementById("quizOptions").innerHTML = `<button class="btn-secondary" onclick="resetQuiz()">🔄 Tekrar Oyna</button>`;
-                    document.getElementById("quizFeedback").textContent = "";
-                }
-            }, 1400);
-        }
-
-        function resetQuiz() {
-            currentQ = 0;
-            score = 0;
-            document.getElementById("quizScoreBadge").textContent = "Skor: 0 / 3";
-            document.getElementById("quizSub").textContent = "Bakalım sayfamı dikkatli incelemiş misin? Doğru şıkkı seç!";
-            renderQuiz();
-        }
-        renderQuiz();
-
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            document.getElementById("formSuccessMsg").style.display = "block";
-            celebrate(e, ["💌", "🌸", "✨"]);
-            e.target.reset();
-        }
-    </script>
+<script>
+// Başka bir video istersen YouTube adresinde v= sonrasındaki kodu buraya yaz
+const VIDEO_ID="E5Pv1pYzJuI";
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const make=(tag,props,parent)=>{const e=Object.assign(document.createElement(tag),props);parent.append(e);return e};
+let en=false,list=[],at=0;
+// DİL, TEMA, RENK
+all('[data-en]').forEach(e=>e.dataset.tr=e.textContent);
+$('#lang').onclick=()=>{en=!en;all('[data-en]').forEach(e=>e.textContent=en?e.dataset.en:e.dataset.tr);$('#lang').textContent=en?'TR':'EN';document.documentElement.lang=en?'en':'tr';quiz(0,0)};
+$('#mode').onclick=()=>$('#mode').textContent=document.body.classList.toggle('dark')?'☀️':'🌙';
+$('#color').oninput=e=>document.documentElement.style.setProperty('--a',e.target.value);
+// DAKTİLO
+const words=["Sosyal Hizmet Öğrencisi 💙","Rus klasikleri okuru 📚","Fotoğraf tutkunu 📷","Amatör gitarist 🎸"],wen=["Social Work Student 💙","Reader of Russian classics 📚","Photography lover 📷","Amateur guitarist 🎸"];
+let w=0,k=0;setInterval(()=>{const t=[...(en?wen:words)[w%4]];$('#type').textContent=t.slice(0,++k).join('');if(k>t.length+15){k=0;w++}},90);
+// KAYDIRMA, ARAMA
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.05});all('section').forEach(s=>io.observe(s));
+onscroll=()=>$('#bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';
+$('#q').onkeydown=e=>{if(e.key!=='Enter')return;const v=e.target.value.toLocaleLowerCase('tr'),s=all('section').find(s=>s.textContent.toLocaleLowerCase('tr').includes(v));s?s.scrollIntoView():alert(en?'Not found':'Bulunamadı')};
+function party(){for(let i=0;i<60;i++){const c=make('div',{className:'conf',textContent:['🌷','🎉','💙','✨','🎵','📚'][i%6]},document.body);c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()+'s';setTimeout(()=>c.remove(),3800)}}
+// GALERİ  (kategori: [Türkçe ad, İngilizce ad, fotoğraf sayısı])
+const cats={istanbul:["İstanbul","Istanbul",12],saray:["Saraylar","Palaces",12],asiyan:["Aşiyan Müzesi","Aşiyan Museum",13],manco:["Barış Manço Evi","Barış Manço House",6],yahya:["Yahya Kemal","Yahya Kemal",1],toz:["Tiyatro: Toz","Theatre: Toz",4],izu:["Üniversitem","My University",6],doga:["Doğa","Nature",10],bursa:["Bursa","Bursa",6]};
+function show(key,scroll=true){list=[];$('#gal').innerHTML='';for(const c in cats)if(key==='all'||key===c)for(let i=1;i<=cats[c][2];i++){const p={src:`images/${c}${i}.jpg`,c};list.push(p);const f=make('figure',{},$('#gal'));const im=make('img',{src:p.src,loading:'lazy',alt:cats[c][0]},f);im.onerror=()=>f.textContent='📷 Eksik: '+p.src;f.onclick=()=>{at=list.indexOf(p);step(0);$('#lb').style.display='flex'}}
+all('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));if(scroll)$('#photos').scrollIntoView()}
+function step(d){at=(at+d+list.length)%list.length;$('#big').src=list[at].src;$('#cap').textContent=cats[list[at].c][en?1:0]+' · '+(at+1)+'/'+list.length}
+onkeydown=e=>{if($('#lb').style.display!=='flex')return;if(e.key==='Escape')$('#lb').style.display='none';if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+for(const [key,v] of [['all',['Hepsi','All']],...Object.entries(cats)]){const b=make('button',{textContent:v[0]},$('#filters'));b.dataset.k=key;b.dataset.tr=v[0];b.dataset.en=v[1];b.onclick=()=>show(key,false)}
+show('istanbul',false);
+// MÜZİK
+$('#play').onclick=()=>VIDEO_ID?$('#yt').innerHTML=`<iframe width="100%" height="300" src="https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1" allow="autoplay" allowfullscreen style="border:0;margin-top:12px"></iframe><p><a class="btn" target="_blank" href="https://www.youtube.com/watch?v=${VIDEO_ID}">YouTube ↗</a></p>`:open('https://www.youtube.com/results?search_query=Bar%C4%B1%C5%9F+Man%C3%A7o+Kol+D%C3%BC%C4%9Fmeleri');
+const CH={Am:[110,165,220,262,330],C:[131,165,196,262,330],G:[98,123,147,196,247,392],Em:[82,123,165,196,247,330],D:[147,220,294,370]};
+let ctx,secret;
+function tone(f,t=0){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const n=ctx.sampleRate*1.8,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0),p=Math.round(ctx.sampleRate/f);for(let i=0;i<n;i++)d[i]=i<p?Math.random()*2-1:.498*(d[i-p]+d[i-p+1]);const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=.25;s.connect(g).connect(ctx.destination);s.start(ctx.currentTime+t)}
+const shake=()=>all('.strings div').forEach(s=>{s.classList.remove('v');void s.offsetWidth;s.classList.add('v')});
+const strum=c=>{CH[c].forEach((f,i)=>tone(f,i*.05));shake()};
+[82,110,147,196,247,330].forEach(f=>make('div',{onclick:e=>{tone(f);e.target.classList.add('v');setTimeout(()=>e.target.classList.remove('v'),700)}},$('#str')));
+for(const c in CH)make('button',{textContent:c,onclick:()=>{strum(c);if(secret){$('#gmsg').textContent=c===secret?'✅ 🎉':'❌ '+secret;if(c===secret)party();secret=null}}},$('#chords'));
+$('#guess').onclick=()=>{secret=Object.keys(CH)[Math.random()*5|0];strum(secret);$('#gmsg').textContent=en?'Which chord? Pick above.':'Hangi akor? Yukarıdan seç.'};
+// TEST (her sorunun ilk şıkkı doğrudur, ekranda karıştırılır)
+const Q=[["En sevdiğim şarkıcı?","My favourite singer?",["Barış Manço","Cem Karaca","Erkin Koray"]],["Bölümüm?","My department?",["Sosyal Hizmet / Social Work","Psikoloji / Psychology","Sosyoloji / Sociology"]],["Hangi edebiyatın klasiklerini çok severim?","Which classics do I love?",["Rus / Russian","Fransız / French","İngiliz / English"]],["Çaldığım enstrüman?","My instrument?",["Gitar / Guitar","Keman / Violin","Piyano / Piano"]],["Evi Aşiyan Müzesi olan şair?","Whose house is Aşiyan Museum?",["Tevfik Fikret","Yahya Kemal","Orhan Veli"]]];
+function quiz(i,score){const box=$('#quiz');box.innerHTML='';if(i===Q.length){make('h2',{textContent:`${score} / ${Q.length} 🏆`},box);if(score>3)party();make('button',{textContent:en?'Again':'Tekrar',onclick:()=>quiz(0,0)},box);return}make('p',{textContent:Q[i][en?1:0]},box);const r=make('div',{className:'row'},box);[...Q[i][2]].sort(()=>Math.random()-.5).forEach(o=>make('button',{textContent:o,onclick:()=>quiz(i+1,score+(o===Q[i][2][0]))},r))}
+quiz(0,0);
+// HAFIZA
+function memory(){const m=$('#mem');m.innerHTML='';let open=[],moves=0,found=0;$('#mmsg').textContent='';const pics=['istanbul1','istanbul2','istanbul8','manco1','asiyan1','toz3','izu1','doga1'];[...pics,...pics].sort(()=>Math.random()-.5).forEach(p=>{const d=make('div',{textContent:'🌷'},m);d.onclick=()=>{if(open.length>1||d.textContent==='')return;d.textContent='';d.style.backgroundImage=`url(images/${p}.jpg)`;open.push([d,p]);if(open.length<2)return;moves++;if(open[0][1]===open[1][1]){open=[];if(++found===8){$('#mmsg').textContent='🎉 '+moves+(en?' moves':' hamle');party()}}else setTimeout(()=>{open.forEach(([x])=>{x.style.backgroundImage='';x.textContent='🌷'});open=[]},900)}})}
+memory();
+// İŞARET DİLİ: fotoğrafları images/isaret_a.jpg, isaret_b.jpg ... diye yükle
+['a','b','c','d','e'].forEach(h=>{const b=make('button',{textContent:'🤟 ?'},$('#sign'));b.onclick=()=>{const im=new Image();im.width=120;im.onload=()=>{b.textContent=h.toUpperCase()+' ';b.append(im)};im.onerror=()=>b.textContent='⏳';im.src=`images/isaret_${h}.jpg`}});
+// GITHUB bağlantısı yayınlanan adresten otomatik bulunur
+$('#gh').href=location.hostname.endsWith('github.io')?'https://github.com/'+location.hostname.split('.')[0]:'https://github.com';
+// ZİYARETÇİ DEFTERİ
+let notes=[];try{notes=JSON.parse(localStorage.notes||'[]')}catch(e){}
+const draw=()=>{$('#notes').innerHTML='';notes.forEach(n=>make('p',{textContent:'💬 '+n},$('#notes')))};
+$('#save').onclick=()=>{const v=$('#note').value.trim();if(!v)return;notes.push(v);try{localStorage.notes=JSON.stringify(notes)}catch(e){}$('#note').value='';draw()};draw();
+</script>
 </body>
 </html>
